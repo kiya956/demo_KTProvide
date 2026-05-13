@@ -1,0 +1,20 @@
+unit: category
+id: kprovider/virtio
+_name: Virtio Subsystem
+
+id: kprovider/virtio/core
+_summary: Virtio core and transport bpftrace workflow verification
+_description:
+ Traces the virtio device registration, feature negotiation, and virtqueue
+ data path using bpftrace probes.
+ Covers sysfs enumeration on the virtio bus, core symbols such as
+ register_virtio_device and unregister_virtio_device, and virtqueue APIs such
+ as virtqueue_add_inbuf, virtqueue_add_outbuf, virtqueue_kick, and
+ virtqueue_get_buf.
+plugin: shell
+category_id: kprovider/virtio
+user: root
+estimated_duration: 120.0
+command:
+ command -v bpftrace >/dev/null 2>&1 || { echo "bpftrace not found - install with: sudo apt install bpftrace"; exit 1; }
+ virtio_trace_test.py
